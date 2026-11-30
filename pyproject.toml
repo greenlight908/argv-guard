@@ -50,7 +50,7 @@ packages = ["src/argv_guard"]
 line-length = 320
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "S", "SIM", "C4", "RUF", "PERF101", "PERF401"]
+select = ["C901", "E", "F", "I", "UP", "B", "S", "SIM", "C4", "RUF", "PERF101", "PERF401"]
 ignore = [
     "E501",   # line length -- not enforced
     "S101",   # assert -- legitimate in tests and invariants
@@ -63,3 +63,9 @@ ignore = [
 include = ["src", "tests"]
 pythonVersion = "3.11"
 typeCheckingMode = "standard"
+
+# Code Practice Policy C5 (mike.dotfiles ADR 0029): functions already over the boundary
+# carry `# noqa: C901`, a shrink-only list held by RUF100 (a noqa that suppresses nothing
+# fails).
+[tool.ruff.lint.mccabe]
+max-complexity = 10
